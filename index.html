@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聖約翰科技大學 · Khảo sát gia đình du học sinh (50 câu)</title>
+<style>
+  :root {
+    --primary: #1b4f72;
+    --primary-dark: #154360;
+    --accent: #c59b27;
+    --accent-soft: #fdf6e3;
+    --bg1: #f4f7f9;
+    --bg2: #e6eef4;
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --ink: #1f2d38;
+    --muted: #5d6f7e;
+    --border: #d5dfe7;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(circle at 10% 15%, #dce8f2 0, transparent 36%),
+      radial-gradient(circle at 90% 85%, #f7eed6 0, transparent 36%),
+      linear-gradient(135deg, var(--bg1), var(--bg2));
+    overflow-x: hidden;
+  }
+
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+
+  .float-item {
+    position: fixed; bottom: -48px; pointer-events: none; user-select: none;
+    will-change: transform, opacity; animation-name: floatUp; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    12% { opacity: var(--item-opacity, 0.14); }
+    85% { opacity: var(--item-opacity, 0.14); }
+    100% { transform: translateY(-116vh) rotate(22deg); opacity: 0; }
+  }
+
+  .wrap {
+    position: relative; z-index: 1; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 28px 16px;
+  }
+
+  .card {
+    width: min(650px, 100%);
+    background: var(--card-bg);
+    border: 1px solid rgba(27, 79, 114, 0.16);
+    border-top: 5px solid var(--primary);
+    border-radius: 22px;
+    padding: clamp(24px, 5vw, 42px);
+    box-shadow: 0 20px 60px rgba(21, 67, 96, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .brand { text-align: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #e6edf2; }
+  .brand-zh { font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: var(--primary); }
+  .brand-sub { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-top: 4px; }
+
+  h1 { font-size: clamp(23px, 5.2vw, 31px); font-weight: 700; line-height: 1.3; text-align: center; margin: 0; color: var(--primary-dark); }
+  .h1-zh { text-align: center; font-size: 15.5px; font-weight: 600; color: var(--primary); margin: 6px 0 12px; letter-spacing: 0.04em; }
+  .subtitle { text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 0 auto 6px; max-width: 520px; }
+  .subtitle-zh { text-align: center; color: #6b7e8d; font-size: 12.5px; line-height: 1.55; margin: 0 auto 18px; max-width: 520px; }
+
+  .award-banner {
+    background: var(--accent-soft); border: 1.5px solid rgba(197, 155, 39, 0.45);
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0 20px;
+    text-align: left; font-size: 13px; line-height: 1.6; color: #6e520c;
+  }
+  .award-banner strong { color: #5c4306; }
+  .award-banner .award-zh { display: block; margin-top: 5px; font-size: 12px; color: #82641a; }
+
+  .progress-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  .progress { height: 7px; border-radius: 999px; background: #e1e8ee; overflow: hidden; margin-bottom: 22px; }
+  .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; transition: width 0.35s ease; }
+
+  .section-badge {
+    display: inline-block; background: var(--accent-soft); color: #8a6912;
+    border: 1px solid rgba(197, 155, 39, 0.35); border-radius: 999px;
+    padding: 4px 12px; font-size: 11.5px; font-weight: 700; margin: 0 auto 12px;
+  }
+
+  .q-box { text-align: center; margin: 0 0 22px; min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .question { font-size: clamp(18px, 4.1vw, 22px); font-weight: 600; line-height: 1.45; margin: 0; color: var(--ink); }
+  .question-zh { font-size: clamp(14.5px, 3.3vw, 16.5px); font-weight: 500; line-height: 1.48; color: var(--primary); margin: 0; }
+
+  .choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .choice {
+    width: 100%; text-align: left; border: 1.5px solid var(--border); background: #fafcfe;
+    border-radius: 14px; padding: 12px 15px; display: flex; align-items: center; gap: 12px;
+    color: var(--ink); cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .choice:hover { transform: translateY(-1px); border-color: var(--primary); box-shadow: 0 5px 14px rgba(27, 79, 114, 0.1); }
+  .choice.selected { background: #edf4f9; border: 2px solid var(--primary); box-shadow: 0 5px 14px rgba(27, 79, 114, 0.14); }
+  .choice-key {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #e1e9f0;
+    color: var(--primary-dark); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .choice.selected .choice-key { background: var(--primary); color: #fff; }
+  .choice-text { display: flex; flex-direction: column; gap: 2px; }
+  .choice-vi { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .choice-zh { font-size: 12.5px; color: #5b7182; font-weight: 400; }
+
+  .other-wrap, .open-wrap { margin-top: 10px; display: none; }
+  .other-wrap.show, .open-wrap.show { display: block; }
+
+  .note-input, .note-box {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 14px;
+    background: #fff; color: var(--ink); font: 14.5px/1.6 "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+    outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .note-box { min-height: 140px; resize: vertical; }
+  .note-input:focus, .note-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(27, 79, 114, 0.14); }
+
+  .intro-err { min-height: 18px; color: #b03a2e; font-size: 12.5px; font-weight: 600; margin: 10px 0 4px; text-align: center; }
+
+  .nav-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 20px; }
+  .next {
+    width: 100%; border: 0; border-radius: 999px; padding: 14px 20px;
+    background: linear-gradient(100deg, var(--primary-dark), var(--primary)); color: #fff;
+    font-size: 13.5px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(27, 79, 114, 0.24); transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  }
+  .next:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 11px 24px rgba(27, 79, 114, 0.32); }
+  .next:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+  .secondary {
+    border: 1.5px solid var(--border); background: #fff; color: var(--primary-dark);
+    border-radius: 999px; padding: 12px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: background 0.16s ease, transform 0.15s ease;
+  }
+  .secondary:hover:not(:disabled) { background: #eef3f7; transform: translateY(-1px); }
+  .secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .hint { text-align: center; color: var(--muted); font-size: 12px; margin: 14px 0 0; line-height: 1.5; }
+  .footer { text-align: center; color: #7d8e9c; font-size: 11px; margin-top: 22px; letter-spacing: 0.03em; }
+  .note-label { display: block; text-align: left; color: var(--primary-dark); font-size: 13px; font-weight: 700; margin: 14px 0 7px; }
+  .note-label span { font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .note-help { font-size: 11.5px; color: var(--muted); margin: 6px 2px 18px; line-height: 1.5; }
+  .center { text-align: center; }
+  .done-icon { font-size: 52px; margin: 4px 0 12px; }
+  .done p { color: var(--muted); line-height: 1.7; font-size: 14px; }
+
+  .admin-link { display: block; text-align: center; margin-top: 18px; color: #7d8e9c; font-size: 12px; text-decoration: none; cursor: pointer; }
+  .admin-link:hover { color: var(--primary); }
+  .admin h2 { margin: 0 0 6px; font-size: 21px; color: var(--primary-dark); }
+  .admin-list { margin: 12px 0 16px; display: grid; gap: 10px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+  .submission-item { border: 1px solid var(--border); background: #fafcfe; border-radius: 14px; padding: 12px 14px; font-size: 13px; }
+  .badge { display: inline-block; background: var(--accent-soft); color: #8a6912; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; margin-left: 6px; }
+  .admin-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+  .notice { font-size: 12px; color: var(--muted); background: #eef4f8; border-radius: 12px; padding: 12px; line-height: 1.55; margin-top: 16px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(12px);
+    background: var(--primary-dark); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; z-index: 100; opacity: 0; pointer-events: none;
+    box-shadow: 0 10px 24px rgba(21, 67, 96, 0.28); transition: opacity 0.22s ease, transform 0.22s ease;
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .pw-modal {
+    position: fixed; inset: 0; background: rgba(21, 67, 96, 0.36); backdrop-filter: blur(5px);
+    display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 90;
+  }
+  .pw-modal[hidden] { display: none; }
+  .pw-card { width: min(370px, 100%); background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 26px 22px; box-shadow: 0 22px 56px rgba(21, 67, 96, 0.22); text-align: center; }
+  .pw-card h3 { margin: 6px 0 8px; font-size: 19px; color: var(--primary-dark); }
+  .pw-card p { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+  .pw-input { width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 18px; font-weight: 600; text-align: center; letter-spacing: 0.24em; outline: none; }
+  .pw-input::placeholder { letter-spacing: normal; font-size: 14px; font-weight: 400; }
+  .pw-input:focus { border-color: var(--primary); }
+  .pw-error { min-height: 20px; margin: 8px 0 14px; font-size: 12.5px; color: #b03a2e; font-weight: 600; }
+  .pw-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+</head>
+<body>
+
+<div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="pw-modal" id="pwModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="pw-card">
+    <div style="font-size:28px;">🎓</div>
+    <h3 id="pwTitle">Mở khóa thống kê · 管理員登入</h3>
+    <p>Nhập mật khẩu để xem câu trả lời đã lưu trên thiết bị này.</p>
+    <input class="pw-input" id="pwInput" type="password" inputmode="numeric" placeholder="Nhập mật khẩu..." autocomplete="off">
+    <div class="pw-error" id="pwError" role="alert"></div>
+    <div class="pw-actions">
+      <button class="secondary" id="pwCancel" type="button">Hủy · 取消</button>
+      <button class="next" id="pwSubmit" type="button">Xác nhận · 確定</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <main class="card" id="app">
+    <div class="brand">
+      <div class="brand-zh">聖約翰科技大學</div>
+      <div class="brand-sub">ST. JOHN'S UNIVERSITY · 家長與家庭關懷問卷調查</div>
+    </div>
+
+    <section id="intro">
+      <h1>Khảo sát gia đình du học sinh</h1>
+      <div class="h1-zh">留學生家庭關懷與認知調查問卷</div>
+      <p class="subtitle">Gồm <strong>40 câu trắc nghiệm</strong> &amp; <strong>10 câu tâm sự sâu sắc</strong> giúp nhà trường và gia đình thấu hiểu hơn về hành trình trưởng thành, du học Đài Loan của sinh viên.</p>
+      <p class="subtitle-zh">共 <strong>40 題選擇題</strong>與 <strong>10 題深度心裡話</strong>，協助學校與家人更了解學生在台留學與成長的心聲。</p>
+
+      <div class="award-banner">
+        <strong>🏆 Lưu ý đặc biệt:</strong> Những câu trả lời <strong>chân thành nhất, từ tận trái tim</strong> sẽ giúp sinh viên có cơ hội <strong>nhận phần thưởng từ nhà trường</strong>. Mong gia đình tự viết bằng cảm xúc thật và <strong>hạn chế dùng Chat AI</strong>!
+        <span class="award-zh">🏆 特別說明：最真誠、發自內心的回覆將幫助學生獲得學校的獎勵肯定！請家人以真實感受填寫，避免使用 AI 代寫。</span>
+      </div>
+
+      <label class="note-label" for="studentName">Tên sinh viên * <span>/ 學生姓名</span></label>
+      <input class="note-input" id="studentName" type="text" maxlength="100" placeholder="Nhập họ và tên sinh viên... / 請輸入學生姓名...">
+
+      <label class="note-label" for="relationship">Quan hệ đối với sinh viên * <span>/ 與學生的關係</span></label>
+      <input class="note-input" id="relationship" type="text" maxlength="80" placeholder="Ví dụ: Bố, Mẹ, Ông, Bà, Anh, Chị, Em... / 例如：爸爸、媽媽、祖父母、兄弟姊妹...">
+
+      <div class="intro-err" id="introErr"></div>
+
+      <button class="next" id="startBtn" type="button" style="margin-top:8px;">BẮT ĐẦU KHẢO SÁT (50 CÂU) · 開始填寫 →</button>
+      <div class="footer">聖約翰科技大學 · St. John's University · Bảo mật thông tin gia đình</div>
+    </section>
+
+    <section id="quiz" hidden>
+      <div class="progress-row">
+        <span id="counter">CÂU HỎI 01 / 50 · 第 01 / 50 題</span>
+        <span id="percent">0%</span>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+
+      <div class="q-box">
+        <span class="section-badge" id="sectionBadge" style="display:none;">✦ PHẦN TÂM SỰ SÂU SẮC (10 CÂU CUỐI) · 深度心裡話</span>
+        <h2 class="question" id="question"></h2>
+        <p class="question-zh" id="questionZh"></p>
+      </div>
+
+      <div class="choices" id="choicesGrid"></div>
+
+      <div class="other-wrap" id="otherWrap">
+        <input class="note-input" id="otherInput" type="text" maxlength="300" placeholder="Nhập câu trả lời khác / 請輸入其他回答...">
+      </div>
+
+      <div class="open-wrap" id="openWrap">
+        <textarea class="note-box" id="openInput" maxlength="2000" placeholder="Hãy viết thật lòng suy nghĩ, kỷ niệm hoặc lời nhắn gửi từ tận trái tim (hạn chế dùng Chat AI)...&#10;請在此寫下家人最真實的想法、回憶或心裡話（避免使用 AI 代寫）⋯⋯"></textarea>
+      </div>
+
+      <p class="hint" id="hintText">Chọn 1 đáp án phù hợp hoặc chọn "Khác" để tự ghi ý kiến.<br>請選擇一個最適合的選項，或選擇「其他」自行填寫。</p>
+
+      <div class="nav-row">
+        <button class="secondary" id="prev" type="button">← Quay lại · 上一題</button>
+        <button class="next" id="next" type="button" disabled>TIẾP THEO · 下一題 →</button>
+      </div>
+      <div class="footer">聖約翰科技大學 · St. John's University · Bảo mật thông tin gia đình</div>
+    </section>
+
+    <section id="noteStep" hidden>
+      <div class="center" style="font-size:38px;margin-bottom:6px;">🎓</div>
+      <h1>Hoàn tất &amp; Lời nhắn</h1>
+      <div class="h1-zh">完成問卷與補充說明</div>
+      <p class="subtitle">Cảm ơn gia đình đã dành thời gian hoàn thành 50 câu hỏi khảo sát của nhà trường.</p>
+      <p class="subtitle-zh">感謝家長撥冗完成本校 50 題家庭關懷問卷。</p>
+
+      <label class="note-label" for="noteText">Lời nhắn bổ sung (không bắt buộc) <span>/ 補充建議（選填）</span></label>
+      <textarea class="note-box" id="noteText" maxlength="1500" style="min-height:115px;" placeholder="Nhập thêm điều gì gia đình muốn dặn dò... / 請輸入補充建議..."></textarea>
+
+      <p class="note-help">Kết quả được bảo mật và tự động gửi về email <code>phungdat33445@gmail.com</code>.<br>所有填寫內容皆會妥善保密，僅供學校關懷與輔導學生參考。</p>
+
+      <div class="nav-row">
+        <button class="secondary" id="backToLast" type="button">← Xem lại · 返回</button>
+        <button class="next" id="submitNote" type="button">GỬI KHẢO SÁT · 提交問卷</button>
+      </div>
+    </section>
+
+    <section id="done" class="done center" hidden>
+      <div class="done-icon">🎓</div>
+      <h1>Cảm ơn gia đình!</h1>
+      <div class="h1-zh">感謝您的配合與填寫！</div>
+      <p>Khảo sát của quý gia đình đã được ghi nhận thành công.<br>本校已收到您的問卷回覆，衷心感謝家長的支持與配合。</p>
+      <div class="admin-actions" style="justify-content:center;">
+        <button class="secondary" id="restartQuiz" type="button">Làm lại · 重新填寫</button>
+      </div>
+      <div class="footer">聖約翰科技大學 · St. John's University</div>
+    </section>
+
+    <section id="admin" class="admin" hidden>
+      <h2>Kết quả lưu trên thiết bị · 本機紀錄</h2>
+      <p class="subtitle" style="text-align:left;margin:0 0 10px;" id="storageModeText">Đang tải dữ liệu...</p>
+      <div id="adminSummary"></div>
+      <div class="admin-actions">
+        <button class="secondary" id="refreshBtn" type="button">Tải lại</button>
+        <button class="secondary" id="exportCsv" type="button">Tải CSV</button>
+        <button class="secondary" id="resetBtn" type="button">Xóa dữ liệu máy này</button>
+        <button class="secondary" id="closeAdmin" type="button">Đóng</button>
+      </div>
+      <div class="notice">
+        <b>Ghi chú:</b> Mọi lượt gửi từ thiết bị khác sẽ tự động gửi về email <code>phungdat33445@gmail.com</code>.
+      </div>
+    </section>
+
+    <a class="admin-link" id="adminLink" href="#admin">Quản trị viên · 管理員查看紀錄</a>
+  </main>
+</div>
+
+<script>
+  (function () {
+    const questions = [
+      {
+            "type": "mc",
+            "q": "Tính cách nổi bật nhất của con trong mắt mọi người là gì?",
+            "qZh": "在家人眼中，學生最突出的個性是什麼？",
+            "opts": [
+                  "Hiền lành, ít nói",
+                  "Vui vẻ, hài hước",
+                  "Thẳng thắn, bộc trực",
+                  "Nhạy cảm, hay suy nghĩ"
+            ],
+            "optsZh": [
+                  "溫和、安靜",
+                  "開朗、幽默",
+                  "直爽、坦率",
+                  "敏感、愛思考"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Khi có chuyện buồn, mọi người thấy con thường làm gì?",
+            "qZh": "當遇到難過的事情時，家人覺得學生通常會怎麼做？",
+            "opts": [
+                  "Giữ trong lòng, im lặng",
+                  "Tìm người tâm sự",
+                  "Tự tìm cách giải trí",
+                  "Dễ cáu gắt hơn bình thường"
+            ],
+            "optsZh": [
+                  "悶在心裡、保持沉默",
+                  "找人傾訴",
+                  "自己找樂子轉移注意力",
+                  "比平時更容易煩躁"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Điểm mạnh lớn nhất của con là gì?",
+            "qZh": "學生最大的優點是什麼？",
+            "opts": [
+                  "Chăm chỉ, cố gắng",
+                  "Biết quan tâm người khác",
+                  "Tự lập, bản lĩnh",
+                  "Hòa đồng, dễ gần"
+            ],
+            "optsZh": [
+                  "勤奮、努力",
+                  "懂得關心他人",
+                  "獨立、有主見",
+                  "隨和、好相處"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Điểm con cần cải thiện nhất là gì?",
+            "qZh": "學生最需要改進的地方是什麼？",
+            "opts": [
+                  "Hay nóng tính",
+                  "Hay trì hoãn",
+                  "Ít chia sẻ với gia đình",
+                  "Quá cầu toàn / hay lo xa"
+            ],
+            "optsZh": [
+                  "容易脾氣暴躁",
+                  "容易拖延",
+                  "較少與家人分享",
+                  "過於追求完美 / 容易多慮"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Trong nhà, con giống ai nhất về tính cách?",
+            "qZh": "在家裡，學生的個性最像誰？",
+            "opts": [
+                  "Giống Bố",
+                  "Giống Mẹ",
+                  "Giống Anh/Chị/Em",
+                  "Không giống ai cả"
+            ],
+            "optsZh": [
+                  "像爸爸",
+                  "像媽媽",
+                  "像兄弟姊妹",
+                  "誰都不像"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Mọi người thấy con có phải là người biết lắng nghe không?",
+            "qZh": "家人覺得學生是個懂得傾聽的人嗎？",
+            "opts": [
+                  "Rất biết lắng nghe",
+                  "Cũng tạm ổn",
+                  "Hơi mất kiên nhẫn",
+                  "Ít khi lắng nghe"
+            ],
+            "optsZh": [
+                  "非常懂得傾聽",
+                  "還算可以",
+                  "有點沒耐心",
+                  "很少傾聽"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Khi gặp khó khăn, con thường giải quyết như thế nào?",
+            "qZh": "遇到困難時，學生通常會如何解決？",
+            "opts": [
+                  "Tự mình xoay xở",
+                  "Hỏi ý kiến gia đình",
+                  "Nhờ bạn bè giúp",
+                  "Dễ nản lòng rồi bỏ qua"
+            ],
+            "optsZh": [
+                  "自己想辦法解決",
+                  "詢問家人的意見",
+                  "請朋友幫忙",
+                  "容易氣餒而放棄"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Mức độ tự lập của con theo gia đình là?",
+            "qZh": "家人認為學生的獨立程度如何？",
+            "opts": [
+                  "Rất tự lập",
+                  "Khá tự lập",
+                  "Vẫn cần gia đình nhắc nhở",
+                  "Còn phụ thuộc nhiều"
+            ],
+            "optsZh": [
+                  "非常獨立",
+                  "相當獨立",
+                  "仍需要家人提醒",
+                  "還很依賴家人"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có phải là người hay suy nghĩ quá nhiều (overthinking) không?",
+            "qZh": "學生是一個容易想太多的人嗎？",
+            "opts": [
+                  "Rất hay suy nghĩ",
+                  "Thi thoảng thôi",
+                  "Rất ít khi",
+                  "Vô tư, không nghĩ nhiều"
+            ],
+            "optsZh": [
+                  "非常容易想太多",
+                  "偶爾會",
+                  "很少",
+                  "無憂無慮，不太會多想"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Trong các cuộc trò chuyện gia đình, con thường...",
+            "qZh": "在家庭聊天互動中，學生通常會⋯⋯",
+            "opts": [
+                  "Nói nhiều, khuấy động",
+                  "Ngồi nghe là chính",
+                  "Thi thoảng góp vài câu",
+                  "Hay ngồi dùng điện thoại"
+            ],
+            "optsZh": [
+                  "話很多、帶動氣氛",
+                  "以傾聽為主",
+                  "偶爾插幾句話",
+                  "常常在滑手機"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có hay thể hiện tình cảm với gia đình không?",
+            "qZh": "學生平時會向家人表達情感嗎？",
+            "opts": [
+                  "Thể hiện bằng lời nói",
+                  "Thể hiện bằng hành động",
+                  "Ít khi thể hiện ra ngoài",
+                  "Rất hay làm nũng"
+            ],
+            "optsZh": [
+                  "會用言語表達",
+                  "會用行動表達",
+                  "很少表現出來",
+                  "很常撒嬌"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Mọi người nhớ nhất điều gì ở con khi còn nhỏ?",
+            "qZh": "家人對學生小時候印象最深刻的是什麼？",
+            "opts": [
+                  "Ngoan ngoãn, dễ bảo",
+                  "Nghịch ngợm, hiếu động",
+                  "Học giỏi, chăm chỉ",
+                  "Hay khóc nhè / nhõng nhẽo"
+            ],
+            "optsZh": [
+                  "乖巧、聽話",
+                  "調皮、好動",
+                  "愛讀書、勤奮",
+                  "愛哭 / 愛撒嬌"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có phải là người giữ lời hứa không?",
+            "qZh": "學生是一個信守承諾的人嗎？",
+            "opts": [
+                  "Luôn giữ lời hứa",
+                  "Đa phần là có",
+                  "Thỉnh thoảng quên mất",
+                  "Hay hứa rồi để đó"
+            ],
+            "optsZh": [
+                  "總是信守承諾",
+                  "大部分會做到",
+                  "偶爾會忘記",
+                  "常答應卻沒做到"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Khi mắc lỗi, con thường phản ứng ra sao?",
+            "qZh": "當犯錯時，學生通常會有什麼反應？",
+            "opts": [
+                  "Nhận lỗi và sửa ngay",
+                  "Im lặng chờ qua chuyện",
+                  "Hay cãi / tự biện minh",
+                  "Tự trách bản thân nhiều"
+            ],
+            "optsZh": [
+                  "馬上認錯並改進",
+                  "保持沉默等事情過去",
+                  "容易頂嘴 / 辯解",
+                  "會深深自責"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Mọi người thấy con đối xử với bạn bè thế nào?",
+            "qZh": "家人覺得學生對待朋友的態度如何？",
+            "opts": [
+                  "Rất nhiệt tình, hết mình",
+                  "Chọn lọc, chơi ít nhưng chất",
+                  "Hòa đồng với tất cả",
+                  "Hơi khép kín"
+            ],
+            "optsZh": [
+                  "非常熱情、重義氣",
+                  "重質不重量、交友謹慎",
+                  "對每個人都很隨和",
+                  "比較內向封閉"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Trong chuyện học tập/công việc, con là người...",
+            "qZh": "在學業或工作上，學生是屬於⋯⋯",
+            "opts": [
+                  "Rất nghiêm túc, tập trung",
+                  "Nước đến chân mới nhảy",
+                  "Làm việc theo cảm hứng",
+                  "Luôn có kế hoạch rõ ràng"
+            ],
+            "optsZh": [
+                  "非常認真、專注",
+                  "臨時抱佛腳",
+                  "看心情與靈感做事",
+                  "總是有明確的計畫"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Gia đình thấy con tiêu tiền như thế nào?",
+            "qZh": "家人覺得學生的消費習慣如何？",
+            "opts": [
+                  "Rất tiết kiệm",
+                  "Chi tiêu hợp lý",
+                  "Hơi rộng tay, dễ mua sắm",
+                  "Không biết quản lý tiền"
+            ],
+            "optsZh": [
+                  "非常節省",
+                  "花費合理",
+                  "出手稍大方、愛買東西",
+                  "不太會理財"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có thường xuyên chia sẻ chuyện buồn vui với gia đình không?",
+            "qZh": "學生會經常和家人分享喜怒哀樂嗎？",
+            "opts": [
+                  "Rất thường xuyên",
+                  "Khi nào có chuyện lớn mới kể",
+                  "Rất hiếm khi kể",
+                  "Chỉ kể với 1 người trong nhà"
+            ],
+            "optsZh": [
+                  "非常頻繁",
+                  "有大事才會說",
+                  "很少分享",
+                  "只會跟家裡某一個人說"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Khi ở nhà, con hay làm gì nhất?",
+            "qZh": "在家裡的時候，學生最常做什麼？",
+            "opts": [
+                  "Ngủ và nghỉ ngơi",
+                  "Chơi game / xem phim / lướt web",
+                  "Làm việc / học bài",
+                  "Giúp đỡ việc nhà"
+            ],
+            "optsZh": [
+                  "睡覺休息",
+                  "玩遊戲 / 看劇 / 上網",
+                  "讀書 / 做作業",
+                  "幫忙做家事"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có phải là người cầu toàn không?",
+            "qZh": "學生是一個完美主義者嗎？",
+            "opts": [
+                  "Rất cầu toàn",
+                  "Ở mức bình thường",
+                  "Khá dễ tính, thoải mái",
+                  "Hơi xuề xòa"
+            ],
+            "optsZh": [
+                  "非常追求完美",
+                  "算普通程度",
+                  "比較隨性、自在",
+                  "有點不拘小節"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Mọi người nghĩ con có dễ bị ảnh hưởng bởi lời nói người khác không?",
+            "qZh": "家人覺得學生容易受到別人言語的影響嗎？",
+            "opts": [
+                  "Rất dễ bị ảnh hưởng",
+                  "Chỉ để tâm người thân nói",
+                  "Khá vững lập trường",
+                  "Không quan tâm lắm"
+            ],
+            "optsZh": [
+                  "非常容易受影響",
+                  "只在意親人的話",
+                  "立場相當堅定",
+                  "不太在意別人的看法"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Điều gì ở con khiến gia đình tự hào nhất?",
+            "qZh": "學生哪一點最讓家人感到驕傲？",
+            "opts": [
+                  "Sự hiếu thảo, lễ phép",
+                  "Thành tích học tập / công việc",
+                  "Cách sống tử tế, lương thiện",
+                  "Sự kiên trì, vượt khó"
+            ],
+            "optsZh": [
+                  "孝順、有禮貌",
+                  "學業 / 工作表現",
+                  "善良、待人真誠",
+                  "堅持不懈、克服困難"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Điều gì ở con khiến gia đình lo lắng nhất?",
+            "qZh": "學生哪一點最讓家人感到擔心？",
+            "opts": [
+                  "Sức khỏe, thói quen sinh hoạt",
+                  "Tương lai, công việc",
+                  "Chuyện tình cảm",
+                  "Tính cách dễ buồn / nóng nảy"
+            ],
+            "optsZh": [
+                  "健康與生活作息",
+                  "未來與工作發展",
+                  "感情狀況",
+                  "容易難過或脾氣急躁"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Mọi người thấy con đã trưởng thành hơn nhiều so với 3 năm trước chưa?",
+            "qZh": "與三年前相比，家人覺得學生是否成熟了許多？",
+            "opts": [
+                  "Trưởng thành vượt bậc",
+                  "Có thay đổi tích cực",
+                  "Vẫn còn hơi trẻ con",
+                  "Không thay đổi nhiều"
+            ],
+            "optsZh": [
+                  "成熟了非常多",
+                  "有正向的改變",
+                  "還是有點像小孩",
+                  "沒有太大的改變"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có hay thức khuya không?",
+            "qZh": "學生平常會常熬夜嗎？",
+            "opts": [
+                  "Gần như ngày nào cũng thức",
+                  "Thỉnh thoảng",
+                  "Ngủ khá đúng giờ",
+                  "Ngủ rất sớm"
+            ],
+            "optsZh": [
+                  "幾乎每天都熬夜",
+                  "偶爾會熬夜",
+                  "作息蠻規律的",
+                  "很早就睡了"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Thói quen nào của con làm gia đình muốn nhắc nhở nhất?",
+            "qZh": "學生哪個習慣最讓家人想提醒？",
+            "opts": [
+                  "Thức khuya dậy muộn",
+                  "Dùng điện thoại quá nhiều",
+                  "Ăn uống thất thường",
+                  "Chưa gọn gàng, ngăn nắp"
+            ],
+            "optsZh": [
+                  "熬夜晚起",
+                  "滑手機時間太長",
+                  "飲食不規律",
+                  "不夠整潔、東西亂放"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có phải người giỏi kiềm chế cảm xúc không?",
+            "qZh": "學生擅長控制自己的情緒嗎？",
+            "opts": [
+                  "Rất bình tĩnh",
+                  "Kiềm chế khá tốt",
+                  "Dễ bộc lộ lên mặt",
+                  "Rất dễ nóng giận / xúc động"
+            ],
+            "optsZh": [
+                  "非常冷靜",
+                  "控制得蠻好的",
+                  "情緒容易寫在臉上",
+                  "很容易生氣或激動"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Nếu được chọn một từ để miêu tả con, gia đình sẽ chọn?",
+            "qZh": "如果只能選一個詞來形容學生，家人會選哪一個？",
+            "opts": [
+                  "Tốt bụng",
+                  "Thông minh",
+                  "Chăm chỉ",
+                  "Bướng bỉnh"
+            ],
+            "optsZh": [
+                  "善良",
+                  "聰明",
+                  "勤奮",
+                  "固執 / 有脾氣"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có phải là người biết quan tâm, chăm sóc người khác không?",
+            "qZh": "學生是一個懂得關心與照顧他人的人嗎？",
+            "opts": [
+                  "Rất chu đáo",
+                  "Quan tâm thầm lặng",
+                  "Cũng bình thường",
+                  "Hơi vô tâm"
+            ],
+            "optsZh": [
+                  "非常體貼周到",
+                  "屬於默默關心型",
+                  "算普通",
+                  "有點粗心大意"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Mọi người thấy con có kiên nhẫn không?",
+            "qZh": "家人覺得學生有耐心嗎？",
+            "opts": [
+                  "Rất kiên nhẫn",
+                  "Kiên nhẫn tùy việc",
+                  "Hơi thiếu kiên nhẫn",
+                  "Rất nhanh chán"
+            ],
+            "optsZh": [
+                  "非常有耐心",
+                  "視事情而定",
+                  "稍微有點沒耐心",
+                  "很快就會覺得膩"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có hay tự ti về bản thân không?",
+            "qZh": "學生容易對自己感到沒自信嗎？",
+            "opts": [
+                  "Hay tự ti",
+                  "Đôi lúc so sánh mình với người khác",
+                  "Khá tự tin",
+                  "Rất tự tin"
+            ],
+            "optsZh": [
+                  "常覺得沒自信",
+                  "有時會跟別人比較",
+                  "算蠻有自信的",
+                  "非常有自信"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Giữa lý trí và tình cảm, con nghiêng về bên nào?",
+            "qZh": "在理性與感性之間，學生比較偏向哪一邊？",
+            "opts": [
+                  "Sống rất tình cảm",
+                  "Nghiêng về tình cảm",
+                  "Cân bằng được cả hai",
+                  "Rất lý trí, thực tế"
+            ],
+            "optsZh": [
+                  "非常重感情",
+                  "偏向感性一點",
+                  "兩者能取得平衡",
+                  "非常理性、務實"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Khi con quyết định đi du học Đài Loan, cảm xúc đầu tiên của gia đình là?",
+            "qZh": "當學生決定來台灣留學時，家人第一時間的感受是什麼？",
+            "opts": [
+                  "Rất ủng hộ và tự hào",
+                  "Vui mừng nhưng cũng rất lo lắng",
+                  "Hơi bất ngờ, cần thời gian thích nghi",
+                  "Lo lắng vì con đi xa nhà"
+            ],
+            "optsZh": [
+                  "非常支持與驕傲",
+                  "開心但也很擔心",
+                  "有點驚訝，需要時間適應",
+                  "擔心孩子離家太遠"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Từ khi sang Đài Loan du học, gia đình thấy con trưởng thành rõ nhất ở điểm nào?",
+            "qZh": "自從來台灣留學後，家人覺得學生在哪些方面成長最明顯？",
+            "opts": [
+                  "Tự lập, biết tự lo cho bản thân",
+                  "Biết tiết kiệm và quý trọng gia đình hơn",
+                  "Chững chạc, suy nghĩ chín chắn hơn",
+                  "Tự tin, mở rộng tầm nhìn"
+            ],
+            "optsZh": [
+                  "更加獨立、懂得照顧自己",
+                  "更懂得節省與珍惜家人",
+                  "更加穩重、思考更成熟",
+                  "更有自信、開拓了視野"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Điều gia đình lo lắng nhất khi con sống và học tập xa nhà tại Đài Loan là gì?",
+            "qZh": "學生獨自在台灣生活與求學，家人最擔心的是什麼？",
+            "opts": [
+                  "Sức khỏe và ăn uống",
+                  "Áp lực học tập và làm thêm",
+                  "An toàn khi đi lại, sinh hoạt",
+                  "Con buồn, cô đơn không có ai chia sẻ"
+            ],
+            "optsZh": [
+                  "健康與飲食狀況",
+                  "學業與打工的壓力",
+                  "交通與生活安全",
+                  "感到孤單、沒人能傾訴"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Gia đình có hài lòng với tần suất con liên lạc về nhà hiện tại không?",
+            "qZh": "家人對學生目前與家裡聯繫的頻率滿意嗎？",
+            "opts": [
+                  "Rất hài lòng, đủ thường xuyên",
+                  "Ổn nhưng vẫn mong nghe giọng con nhiều hơn",
+                  "Hơi ít, đôi lúc rất nhớ con",
+                  "Còn ít quá, mong con gọi về nhiều hơn"
+            ],
+            "optsZh": [
+                  "非常滿意、很常聯繫",
+                  "還好，但仍希望多聽聽孩子的聲音",
+                  "有點少，有時會很想念",
+                  "太少了，希望多打電話回家"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Con có hay kể về cuộc sống thật (khó khăn, mệt mỏi) ở Đài Loan cho gia đình không?",
+            "qZh": "學生會跟家人分享在台灣真實的生活（包括困難與疲憊）嗎？",
+            "opts": [
+                  "Có, chia sẻ rất thật",
+                  "Đa phần chỉ kể chuyện vui để nhà yên tâm",
+                  "Rất ít khi kể chuyện buồn",
+                  "Gần như giấu hết, tự chịu"
+            ],
+            "optsZh": [
+                  "會，非常坦誠地分享",
+                  "大多只報喜不報憂，讓家人安心",
+                  "很少講難過的事",
+                  "幾乎都藏起來、自己承受"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Gia đình kỳ vọng con đạt được điều gì nhất trong chuyến du học Đài Loan này?",
+            "qZh": "家人最期待學生在這次台灣留學中獲得什麼？",
+            "opts": [
+                  "Bằng cấp tốt và chuyên môn vững",
+                  "Thành thạo tiếng Trung và trải nghiệm mới",
+                  "Sự trưởng thành, bản lĩnh sống",
+                  "Tìm được hướng đi và công việc tốt"
+            ],
+            "optsZh": [
+                  "良好的學歷與專業能力",
+                  "精通中文並獲得新體驗",
+                  "心智成熟與獨立生活能力",
+                  "找到人生方向與好工作"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Sau khi tốt nghiệp ở Đài Loan, gia đình mong con sẽ chọn hướng đi nào?",
+            "qZh": "在台灣畢業後，家人希望學生選擇哪條發展道路？",
+            "opts": [
+                  "Về Việt Nam lập nghiệp gần gia đình",
+                  "Ở lại Đài Loan làm việc tích lũy kinh nghiệm",
+                  "Đi bất cứ đâu con thấy hạnh phúc và phát triển",
+                  "Tiếp tục học lên cao hơn"
+            ],
+            "optsZh": [
+                  "回越南發展、離家人近一點",
+                  "留在台灣工作累積經驗",
+                  "只要孩子開心且能發展，去哪裡都好",
+                  "繼續升學深造"
+            ]
+      },
+      {
+            "type": "mc",
+            "q": "Nếu chỉ chọn 1 điều để gửi gắm đến con lúc này, gia đình sẽ chọn?",
+            "qZh": "如果此刻只能選一句話送給學生，家人會選哪一句？",
+            "opts": [
+                  "Giữ gìn sức khỏe, đừng quá áp lực",
+                  "Cứ mạnh dạn bước đi, gia đình luôn ở sau",
+                  "Nhớ gọi điện về nhà thường xuyên nhé",
+                  "Sống tử tế, bình an là đủ rồi"
+            ],
+            "optsZh": [
+                  "照顧好身體，別給自己太大壓力",
+                  "勇敢向前走，家人永遠在背後支持你",
+                  "記得要常常打電話回家喔",
+                  "善良平安地過日子就足夠了"
+            ]
+      },
+      {
+            "type": "text",
+            "q": "Trong quá khứ, có khoảnh khắc hay kỷ niệm nào về con khiến gia đình nhớ mãi (hoặc cảm thấy thương con nhất) không?",
+            "qZh": "在過去的時光裡，有沒有哪個關於學生的瞬間或回憶，讓家人至今難忘（或最讓家人感到心疼）？"
+      },
+      {
+            "type": "text",
+            "q": "Bạn muốn con của bạn ở Đài Loan bao lâu? Bạn có mong muốn tết này con của bạn về không? Hãy nói 1 điều mà Bạn mong muốn con của bạn thay đổi gì nhất?",
+            "qZh": "您希望孩子在台灣待多久？您希望孩子今年過年回家嗎？請說出一件您最希望孩子改變的事。"
+      },
+      {
+            "type": "text",
+            "q": "Nhìn lại chặng đường con đã lớn lên, điều gì ở con khiến gia đình cảm thấy biết ơn và tự hào từ tận đáy lòng?",
+            "qZh": "回顧學生成長的這段路，有什麼地方讓家人打從心底感到欣慰與驕傲？"
+      },
+      {
+            "type": "text",
+            "q": "Có lúc nào gia đình cảm nhận được con đang cố gắng gồng mình, mệt mỏi hoặc chịu áp lực một mình mà không dám nói ra không?",
+            "qZh": "家人是否曾感覺到，學生其實有時候是在獨自硬撐、感到疲憊或承受壓力，卻不敢說出口？"
+      },
+      {
+            "type": "text",
+            "q": "Nếu được thẳng thắn nói thật lòng một điều về tính cách hay cách sống của con để con tốt hơn, gia đình muốn nói gì?",
+            "qZh": "如果能非常坦誠地對學生的個性或生活方式給出一個建議，希望學生變得更好，家人會想說什麼？"
+      },
+      {
+            "type": "text",
+            "q": "Trong mắt gia đình, con có bao giờ mang lại cảm giác yên tâm không? Và điều gì đang khiến gia đình lo lắng nhất cho con lúc này?",
+            "qZh": "在家人眼中，學生是否帶來了安心感？而此刻最讓家人為學生擔心的是什麼？"
+      },
+      {
+            "type": "text",
+            "q": "Về tương lai của con (công việc, cuộc sống, tình cảm), gia đình thực sự kỳ vọng điều gì? Liệu có điều gì gia đình chỉ mong con bình an chứ không cần quá áp lực không?",
+            "qZh": "對於學生的未來（工作、生活、感情），家人真正期待的是什麼？有沒有什麼事是家人只希望學生平安就好，不需要背負太多壓力？"
+      },
+      {
+            "type": "text",
+            "q": "Gia đình nghĩ con cần thay đổi hoặc giữ vững điều gì nhất để sau này không phải hối tiếc?",
+            "qZh": "家人認為學生最需要改變、或最應該堅持的是什麼，才能讓未來不留遺憾？"
+      },
+      {
+            "type": "text",
+            "q": "Trong trái tim của gia đình, tình yêu thương dành cho con là như thế nào? Có điều gì mọi người ít khi nói thành lời nhưng luôn muốn con hiểu rõ không?",
+            "qZh": "在家人的心裡，對學生的愛是怎樣的？有沒有什麼話平時很少說出口，但一直希望學生能真正明白？"
+      },
+      {
+            "type": "text",
+            "q": "Nếu đây là bức thư ngắn gửi cho con của hiện tại và cả con của 10 năm sau, gia đình muốn nhắn gửi điều gì sâu sắc nhất?",
+            "qZh": "如果這是一封寫給現在、以及十年後的學生的短信，家人最想傳達哪一句最深刻的心裡話？"
+      }
+];
+    const LETTERS = ["A", "B", "C", "D"];
+    const ADMIN_PASSWORD = "2206";
+    const API_URL = "https://formsubmit.co/ajax/phungdat33445@gmail.com";
+    const LOCAL_KEY = "sju_family_survey_submissions_v4";
+
+    let index = 0;
+    let studentName = "";
+    let relationship = "";
+    let answers = questions.map(() => ({ choiceIndex: null, customText: "" }));
+    let adminUnlocked = false;
+    let resetPending = false;
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function loadLocalSubmissions() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalSubmissions(list) {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function buildBackground() {
+      const layer = $("bgLayer");
+      const icons = ["🎓", "📘", "✦", "·", "◇"];
+      layer.innerHTML = "";
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "float-item";
+        el.textContent = icons[i % icons.length];
+        el.style.left = (Math.random() * 96).toFixed(1) + "%";
+        el.style.fontSize = Math.round(13 + Math.random() * 14) + "px";
+        el.style.color = "#1b4f72";
+        el.style.setProperty("--item-opacity", (0.1 + Math.random() * 0.14).toFixed(2));
+        el.style.animationDuration = (15 + Math.random() * 12).toFixed(1) + "s";
+        el.style.animationDelay = (-Math.random() * 20).toFixed(1) + "s";
+        layer.appendChild(el);
+      }
+    }
+
+    function showSection(sectionId) {
+      $("intro").hidden = sectionId !== "intro";
+      $("quiz").hidden = sectionId !== "quiz";
+      $("noteStep").hidden = sectionId !== "noteStep";
+      $("done").hidden = sectionId !== "done";
+      $("admin").hidden = sectionId !== "admin";
+      $("adminLink").style.display = sectionId === "admin" ? "none" : "block";
+    }
+
+    $("startBtn").addEventListener("click", () => {
+      const sName = $("studentName").value.trim();
+      const rel = $("relationship").value.trim();
+      if (!sName || !rel) {
+        $("introErr").textContent = "Vui lòng điền đầy đủ Tên sinh viên và Quan hệ! · 請填寫學生姓名與關係！";
+        return;
+      }
+      $("introErr").textContent = "";
+      studentName = sName;
+      relationship = rel;
+      index = 0;
+      showSection("quiz");
+      render();
+    });
+
+    function updateNextState() {
+      const item = questions[index];
+      const a = answers[index];
+      if (item.type === "text") {
+        $("next").disabled = a.customText.trim().length === 0;
+      } else if (!a || a.choiceIndex === null) {
+        $("next").disabled = true;
+      } else if (a.choiceIndex === 4) {
+        $("next").disabled = a.customText.trim().length === 0;
+      } else {
+        $("next").disabled = false;
+      }
+    }
+
+    function render() {
+      const item = questions[index];
+      const a = answers[index];
+      $("question").textContent = item.q;
+      $("questionZh").textContent = item.qZh;
+      const numStr = String(index + 1).padStart(2, "0");
+      $("counter").textContent = "CÂU HỎI " + numStr + " / " + questions.length + " · 第 " + numStr + " / " + questions.length + " 題";
+      const pct = Math.round((index / questions.length) * 100);
+      $("percent").textContent = pct + "%";
+      $("bar").style.width = pct + "%";
+
+      const grid = $("choicesGrid");
+      grid.innerHTML = "";
+
+      if (item.type === "text") {
+        $("sectionBadge").style.display = "inline-block";
+        grid.style.display = "none";
+        $("otherWrap").classList.remove("show");
+        $("openWrap").classList.add("show");
+        $("openInput").value = a.customText;
+        $("hintText").innerHTML = "Câu hỏi tự luận (10 câu cuối) — chia sẻ thật lòng để gửi gắm đến sinh viên.<br>最後 10 題為開放式填寫題，請自由寫下您的真心話。";
+        setTimeout(() => $("openInput").focus(), 40);
+      } else {
+        $("sectionBadge").style.display = "none";
+        grid.style.display = "grid";
+        $("openWrap").classList.remove("show");
+        $("hintText").innerHTML = "Chọn 1 đáp án phù hợp hoặc chọn \"Khác\" để tự ghi ý kiến.<br>請選擇一個最適合的選項，或選擇「其他」自行填寫。";
+
+        item.opts.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice" + (a.choiceIndex === i ? " selected" : "");
+          btn.innerHTML = `
+            <span class="choice-key">${LETTERS[i]}</span>
+            <span class="choice-text">
+              <span class="choice-vi">${escapeHtml(opt)}</span>
+              <span class="choice-zh">${escapeHtml(item.optsZh[i])}</span>
+            </span>
+          `;
+          btn.addEventListener("click", () => {
+            answers[index].choiceIndex = i;
+            render();
+          });
+          grid.appendChild(btn);
+        });
+
+        const otherBtn = document.createElement("button");
+        otherBtn.type = "button";
+        otherBtn.className = "choice" + (a.choiceIndex === 4 ? " selected" : "");
+        otherBtn.innerHTML = `
+          <span class="choice-key">✎</span>
+          <span class="choice-text">
+            <span class="choice-vi">Khác (tự ghi câu trả lời...)</span>
+            <span class="choice-zh">其他（請自行填寫）</span>
+          </span>
+        `;
+        otherBtn.addEventListener("click", () => {
+          answers[index].choiceIndex = 4;
+          render();
+          setTimeout(() => $("otherInput").focus(), 40);
+        });
+        grid.appendChild(otherBtn);
+
+        if (a.choiceIndex === 4) {
+          $("otherWrap").classList.add("show");
+          $("otherInput").value = a.customText;
+        } else {
+          $("otherWrap").classList.remove("show");
+        }
+      }
+
+      $("prev").disabled = false;
+      $("next").textContent = index === questions.length - 1 ? "HOÀN TẤT · 完成 →" : "TIẾP THEO · 下一題 →";
+      updateNextState();
+    }
+
+    $("otherInput").addEventListener("input", (e) => { answers[index].customText = e.target.value; updateNextState(); });
+    $("openInput").addEventListener("input", (e) => { answers[index].customText = e.target.value; updateNextState(); });
+    $("prev").addEventListener("click", () => { if (index > 0) { index--; render(); } else { showSection("intro"); } });
+    $("next").addEventListener("click", () => { if ($("next").disabled) return; if (index < questions.length - 1) { index++; render(); } else { showSection("noteStep"); } });
+    $("backToLast").addEventListener("click", () => { showSection("quiz"); render(); });
+
+    function formatAnswerText(idx) {
+      const item = questions[idx];
+      const a = answers[idx];
+      if (!a) return "Chưa trả lời";
+      if (item.type === "text") return a.customText.trim() || "(Trống)";
+      if (a.choiceIndex === null) return "Chưa trả lời";
+      if (a.choiceIndex === 4) return "Khác / 其他: " + (a.customText.trim() || "(Trống)");
+      return item.opts[a.choiceIndex] + " (" + item.optsZh[a.choiceIndex] + ")";
+    }
+
+    $("submitNote").addEventListener("click", () => {
+      const note = $("noteText").value.trim();
+      const detailed = questions.map((item, i) => ({ question: item.q, answer: formatAnswerText(i) }));
+      const submission = { studentName, relationship, note, submittedAt: new Date().toISOString(), answers: detailed };
+      const saveLocalAndFinish = (msg) => {
+        const list = loadLocalSubmissions(); list.unshift(submission); saveLocalSubmissions(list);
+        showToast(msg); showSection("done");
+      };
+
+      $("submitNote").disabled = true;
+      $("submitNote").textContent = "ĐANG GỬI · 提交中...";
+
+      const formattedMC = detailed.slice(0, 40).map((row, i) => (i + 1) + ". " + row.question + " -> " + row.answer).join("\n");
+      const formattedOpen = detailed.slice(40).map((row, i) => (i + 41) + ". " + row.question + "\n=> " + row.answer).join("\n\n");
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "聖約翰科技大學 - Khảo sát gia đình: " + studentName + " (" + relationship + ")",
+          _template: "table",
+          _captcha: "false",
+          "Trường / 學校": "聖約翰科技大學 (St. John's University)",
+          "Tên sinh viên / 學生姓名": studentName,
+          "Quan hệ / 關係": relationship,
+          "Thời gian / 時間": new Date().toLocaleString("vi-VN"),
+          "Lời nhắn thêm / 補充建議": note || "(Không có)",
+          "10 câu tâm sự sâu sắc (41-50)": formattedOpen,
+          "40 câu trắc nghiệm (1-40)": formattedMC
+        }),
+        signal: controller.signal
+      }).then((res) => {
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error("Send failed");
+        saveLocalAndFinish("Đã gửi khảo sát thành công!");
+      }).catch(() => {
+        clearTimeout(timeoutId);
+        saveLocalAndFinish("Đã lưu tạm trên thiết bị này!");
+      }).finally(() => {
+        $("submitNote").disabled = false;
+        $("submitNote").textContent = "GỬI KHẢO SÁT · 提交問卷";
+      });
+    });
+
+    $("restartQuiz").addEventListener("click", () => {
+      index = 0; studentName = ""; relationship = "";
+      answers = questions.map(() => ({ choiceIndex: null, customText: "" }));
+      $("studentName").value = ""; $("relationship").value = ""; $("noteText").value = "";
+      showSection("intro");
+    });
+
+    function openPasswordModal() { $("pwError").textContent = ""; $("pwInput").value = ""; $("pwModal").hidden = false; setTimeout(() => $("pwInput").focus(), 40); }
+    function closePasswordModal() { $("pwModal").hidden = true; $("pwError").textContent = ""; $("pwInput").value = ""; }
+    function verifyPassword() {
+      if ($("pwInput").value.trim() === ADMIN_PASSWORD) { adminUnlocked = true; closePasswordModal(); showAdmin(); }
+      else { $("pwError").textContent = "Mật khẩu không đúng! · 密碼錯誤！"; $("pwInput").select(); }
+    }
+
+    $("adminLink").addEventListener("click", (e) => { e.preventDefault(); if (adminUnlocked) showAdmin(); else openPasswordModal(); });
+    $("pwCancel").addEventListener("click", closePasswordModal);
+    $("pwSubmit").addEventListener("click", verifyPassword);
+    $("pwInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); verifyPassword(); } });
+    $("pwModal").addEventListener("click", (e) => { if (e.target === $("pwModal")) closePasswordModal(); });
+
+    function showAdmin() {
+      showSection("admin");
+      const list = loadLocalSubmissions();
+      $("storageModeText").textContent = "Đang hiện " + list.length + " lượt gửi lưu trên thiết bị này.";
+      if (!list.length) {
+        $("adminSummary").innerHTML = '<p style="color:#5d6f7e;font-size:13px;text-align:center;margin:16px 0;">Chưa có lượt gửi nào trên máy này.</p>';
+        return;
+      }
+      const cards = list.map((s, idx) => {
+        const timeText = s.submittedAt ? new Date(s.submittedAt).toLocaleString("vi-VN") : "";
+        const details = (s.answers || []).map((r, qIdx) => (qIdx + 1) + ". " + r.question + ": " + r.answer).join("\n");
+        return `
+          <div class="submission-item">
+            <b>#${list.length - idx} · ${escapeHtml(s.studentName || "")} (${escapeHtml(s.relationship || "Thành viên")})</b>
+            <span class="badge">${(s.answers || []).length} câu</span>
+            <div style="color:#5d6f7e;font-size:11px;margin-top:3px;">${escapeHtml(timeText)}</div>
+            <div style="margin-top:6px;">${s.note ? escapeHtml(s.note).replace(/\n/g, "<br>") : "<i>Không có lời nhắn</i>"}</div>
+            <details style="margin-top:6px;font-size:12px;color:#154360;">
+              <summary style="cursor:pointer;">Xem chi tiết 50 câu</summary>
+              <pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0;line-height:1.5;">${escapeHtml(details)}</pre>
+            </details>
+          </div>
+        `;
+      }).join("");
+      $("adminSummary").innerHTML = '<div class="admin-list">' + cards + '</div>';
+    }
+
+    $("refreshBtn").addEventListener("click", () => { showAdmin(); showToast("Đã tải lại dữ liệu"); });
+    $("exportCsv").addEventListener("click", () => {
+      const list = loadLocalSubmissions();
+      const lines = [["Tên sinh viên", "Quan hệ", "Thời gian", "Lời nhắn", "STT", "Câu hỏi", "Đáp án"]];
+      list.forEach((s) => { (s.answers || []).forEach((r, i) => { lines.push([s.studentName || "", s.relationship || "", s.submittedAt || "", s.note || "", i + 1, r.question, r.answer]); }); });
+      const csv = "\uFEFF" + lines.map((r) => r.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "sju-khao-sat-gia-dinh-50-cau.csv"; a.click(); URL.revokeObjectURL(url);
+    });
+
+    $("resetBtn").addEventListener("click", () => {
+      if (!resetPending) {
+        resetPending = true; $("resetBtn").textContent = "Nhấn lần nữa để xóa";
+        setTimeout(() => { resetPending = false; $("resetBtn").textContent = "Xóa dữ liệu máy này"; }, 4000);
+        return;
+      }
+      resetPending = false; $("resetBtn").textContent = "Xóa dữ liệu máy này";
+      localStorage.removeItem(LOCAL_KEY); showAdmin(); showToast("Đã xóa dữ liệu trên máy này");
+    });
+
+    $("closeAdmin").addEventListener("click", () => { adminUnlocked = false; showSection("intro"); });
+
+    buildBackground();
+    showSection("intro");
+  })();
+</script>
+</body>
+</html>
